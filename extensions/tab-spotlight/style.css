@@ -329,3 +329,38 @@ html.standalone {
   color: #e4d7e3;
   text-decoration: underline;
 }
+
+#empty-state:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 10px 12px;
+}
+#empty-state h2 {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 560;
+  color: #e8e2eb;
+}
+#empty-state p {
+  margin: 0;
+  font-size: 12px;
+  color: #b0a7b3;
+}
+.empty-art {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #39333c, #29262d);
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  color: #cfdf73;
+}
+.empty-art .lens {
+  display: block;
+  margin: -2px 3px 0 0;
+}
+main:has(#results:empty) footer > span:not(.padel-ball) {
+  display: none;
+}
