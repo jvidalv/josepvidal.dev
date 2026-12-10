@@ -32,10 +32,16 @@
       <div id="results" role="listbox" aria-label="Suggestions"></div>
       <footer>
         <span class="padel-ball" aria-hidden="true"></span>
+        <button id="undo-removal" type="button" aria-label="Undo last suggestion removal" hidden>
+          Undo removal
+        </button>
         <span><kbd>↑</kbd><kbd>↓</kbd> Choose</span><span><kbd>Tab</kbd> Complete</span
         ><span><kbd>↵</kbd> Open</span>
       </footer>
       <p id="status" role="status"></p>
     </main>
+    <div id="remove-menu" popover>
+      <button id="remove-suggestion" type="button">Remove from suggestions</button>
+    </div>
   </body>
 </html>

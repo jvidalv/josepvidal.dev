@@ -8,6 +8,8 @@ In `chrome://extensions/shortcuts`, assign **Open Tab Spotlight** to **⌘T** on
 
 Type to find open tabs, bookmarks, and recently visited pages. Use **↑/↓** to select, **Tab** to accept an inline completion, **Enter** to open, or **Esc** to dismiss. Matching runs locally, using Chrome’s own favicon cache and the past 90 days of history. Selecting a web search uses Chrome’s configured search engine.
 
+Right-click a result and choose **Remove from suggestions**, or press **Shift+Delete** (also **Shift+Backspace**). Spotlight remembers the exact URL locally across tabs, bookmarks, and history. **Undo removal** restores the last result while the panel is open.
+
 ## Tab Archive
 
 Open the extension popup and enable **Auto-close inactive tabs**. Choose 12 hours, 24 hours, 7 days, or 30 days. The timer starts when enabled. Pin or group a tab to keep it. Selected, split-view, and audible tabs also stay open.
