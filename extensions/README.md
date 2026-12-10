@@ -21,3 +21,9 @@ The local archive keeps page titles and URLs for 30 days. Select an entry to reo
 Load the `cookie-accept` folder, then open or reload a webpage. Cookie Accept clicks the visible accept-all control on supported OneTrust, Cookiebot, Didomi, Complianz and Osano banners. It also recognizes explicit English, Spanish and Catalan accept-all buttons in cookie banners and dialogs. This includes optional advertising and analytics cookies.
 
 The extension runs locally in HTTP and HTTPS pages and frames. It has no cookie-store, history or network API integration. Use Chrome’s **Extensions → Cookie Accept → Details → Site access** to restrict where it runs.
+
+## Instant Imgur Paster
+
+Load the `imgur-paster` folder, then open or reload a webpage. Paste a copied image on the page background. The extension forwards it to the real Imgur upload form in a background tab and opens a local preview with a **Copy link** button. It uses your current Imgur session and requires no API key. Anyone with the resulting link can view the image.
+
+Editors, text fields, image file pickers, and pages that consume the paste keep their normal behavior. For Chrome’s address bar, internal pages, or embedded frames, click the extension toolbar button and paste on its page. Only images from an actual paste are handled. If Imgur needs attention, the result page lets you inspect the upload and check again without resubmitting.

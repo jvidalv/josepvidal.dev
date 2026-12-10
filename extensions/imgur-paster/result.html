@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Imgur Paster</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="result.css" />
+  </head>
+  <body>
+    <main>
+      <header><img class="mark" src="icons/48.png" alt="" /> Imgur Paster</header>
+      <section>
+        <div id="preview">
+          <span id="placeholder" aria-hidden="true">⌘ V</span
+          ><img id="image" alt="Pasted image preview" hidden />
+        </div>
+        <div class="details">
+          <h1 id="heading">Paste an image</h1>
+          <p id="status" role="status">Copy an image, then paste it here to upload it to Imgur.</p>
+          <div id="link-row" hidden>
+            <label for="link">Direct image link</label>
+            <div class="field">
+              <input id="link" readonly spellcheck="false" /><button id="copy">Copy link</button>
+            </div>
+          </div>
+          <div id="actions" hidden>
+            <button id="open-imgur">View upload on Imgur ↗</button
+            ><button id="check">Check again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="paste.js"></script>
+    <script type="module" src="result.js"></script>
+  </body>
+</html>
