@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Spotlight",
+  "description": "Open a keyboard-first tab switcher and address bar with New Tab.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "121",
+  "permissions": ["tabs", "search", "bookmarks", "history", "favicon", "storage"],
+  "incognito": "not_allowed",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": { "default_title": "Open Tab Spotlight" }
+}
