@@ -11,6 +11,19 @@ document.documentElement.classList.add(embedded ? "overlay" : toolbar ? "toolbar
 const input = document.querySelector("#query");
 const results = document.querySelector("#results");
 const feedback = document.querySelector("#status");
+const removeMenu = document.querySelector("#remove-menu");
+const removeButton = document.querySelector("#remove-suggestion");
+const undoButton = document.querySelector("#undo-removal");
+const preferences = chrome.storage?.local;
+const emptyState = document.querySelector("#empty-state");
+const emptyTitle = emptyState.querySelector("h2");
+const emptyHint = emptyState.querySelector("p");
+let tabsUnavailable = false;
+let searchingHistory = false;
+const hiddenPrefix = "hidden-suggestion:";
+const hiddenUrls = new Set();
+let menuUrl;
+let lastRemoved;
 let library = [];
 let historyMatches = [];
 let historyTimer;
@@ -38,15 +51,29 @@ function render() {
   const text = input.value.trim();
   const previous = manuallySelected ? choices[index] : null;
   const url = typedAddress(text);
-  const matches = rank([...library, ...historyMatches], text);
+  const candidates = [...library, ...historyMatches].filter((item) => !hiddenUrls.has(item.url));
+  const matches = rank(candidates, text);
   choices = matches.slice(0, text ? 5 : 6);
   if (text) {
-    const action = { url, text, title: text, hint: url ? "Open URL" : "Search the web" };
+    const action = { url, text, title: text, hint: url ? "Open URL" : "Search Google" };
     if (url && !choices.some((result) => result.url === url)) choices.unshift(action);
     else choices.push(action);
   }
   index = 0;
-  feedback.textContent = choices.length ? "" : "Type a search or web address.";
+  feedback.textContent = "";
+  emptyState.hidden = matches.length > 0 || searchingHistory;
+  if (!emptyState.hidden) {
+    emptyTitle.textContent = text
+      ? "No matching suggestions"
+      : tabsUnavailable
+        ? "Tabs unavailable"
+        : "No suggested tabs";
+    emptyHint.textContent = text
+      ? url
+        ? "Press Enter to open this address."
+        : "Press Enter to search Google."
+      : "Type a search or enter a web address.";
+  }
   results.replaceChildren(
     ...choices.map((choice, i) => {
       const row = document.createElement("div");
@@ -79,7 +106,16 @@ function render() {
       hint.className = "hint";
       hint.textContent = choice.hint + "  ↵";
       row.append(icon, title, hint);
+      if (!choice.text) {
+        row.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+          manuallySelected = true;
+          select(i);
+          showRemoveMenu(choice.url, event.clientX, event.clientY);
+        });
+      }
       row.addEventListener("pointermove", () => {
+        if (removeMenu.matches(":popover-open")) return;
         manuallySelected = true;
         select(i);
       });
@@ -99,6 +135,45 @@ function render() {
   select(Math.max(0, keep));
 }
 
+function showRemoveMenu(url, x, y) {
+  menuUrl = url;
+  removeMenu.showPopover();
+  removeMenu.style.left = Math.max(0, Math.min(x, innerWidth - removeMenu.offsetWidth)) + "px";
+  removeMenu.style.top = Math.max(0, Math.min(y, innerHeight - removeMenu.offsetHeight)) + "px";
+  removeButton.focus();
+}
+
+async function changeRemoval(url, hide) {
+  removeMenu.hidePopover();
+  input.focus();
+  const key = hiddenPrefix + url;
+  try {
+    if (!preferences) {
+      feedback.textContent = "Reload Tab Spotlight in Chrome Extensions to save removals.";
+      return;
+    }
+    if (hide) await preferences.set({ [key]: true });
+    else await preferences.remove(key);
+    lastRemoved = hide ? url : null;
+    undoButton.hidden = !hide;
+  } catch {
+    feedback.textContent = "Could not save this change. Try again.";
+  }
+}
+
+removeButton.addEventListener("click", () => changeRemoval(menuUrl, true));
+undoButton.addEventListener("click", () => changeRemoval(lastRemoved, false));
+
+preferences?.onChanged.addListener((changes) => {
+  for (const [key, change] of Object.entries(changes)) {
+    if (!key.startsWith(hiddenPrefix)) continue;
+    const url = key.slice(hiddenPrefix.length);
+    if (change.newValue) hiddenUrls.add(url);
+    else hiddenUrls.delete(url);
+  }
+  render();
+});
+
 function select(next) {
   index = next;
   const suggestion = completion(choices[index], input.value);
@@ -112,10 +187,12 @@ function select(next) {
 }
 
 async function refresh() {
-  const [all, tree] = await Promise.all([
+  const [tabs, bookmarks] = await Promise.allSettled([
     chrome.tabs.query({ windowType: "normal" }),
     chrome.bookmarks.getTree(),
   ]);
+  tabsUnavailable = tabs.status === "rejected";
+  const all = tabs.status === "fulfilled" ? tabs.value : [];
   library = all
     .filter(
       (t) =>
@@ -140,7 +217,7 @@ async function refresh() {
         });
     }
   }
-  collect(tree);
+  if (bookmarks.status === "fulfilled") collect(bookmarks.value);
   render();
 }
 
@@ -150,15 +227,19 @@ function queryChanged() {
   clearTimeout(historyTimer);
   const generation = ++historyGeneration;
   const text = input.value.trim();
+  searchingHistory = Boolean(text);
   render();
   if (!text) return;
   historyTimer = setTimeout(async () => {
-    const visits = await chrome.history.search({
-      text,
-      startTime: Date.now() - 90 * 86400000,
-      maxResults: 40,
-    });
+    const visits = await chrome.history
+      .search({
+        text,
+        startTime: Date.now() - 90 * 86400000,
+        maxResults: 40,
+      })
+      .catch(() => []);
     if (generation !== historyGeneration) return;
+    searchingHistory = false;
     historyMatches = visits
       .filter((item) => /^https?:\/\//i.test(item.url))
       .map((item) => ({
@@ -201,13 +282,33 @@ document.querySelector("#dismiss").addEventListener("click", dismiss);
 input.addEventListener("input", queryChanged);
 document.addEventListener("keydown", (event) => {
   if (event.isComposing) return;
+  if (removeMenu.matches(":popover-open")) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      removeMenu.hidePopover();
+      input.focus();
+    }
+    return;
+  }
   if (event.key === "Escape") {
     event.preventDefault();
     dismiss();
     return;
   }
   if (event.target !== input || !choices.length) return;
-  const suggestion = completion(choices[index], input.value);
+  const selected = choices[index];
+  if (!selected.text && event.shiftKey && (event.key === "Delete" || event.key === "Backspace")) {
+    event.preventDefault();
+    if (!event.repeat) changeRemoval(selected.url, true);
+    return;
+  }
+  if (!selected.text && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
+    event.preventDefault();
+    const box = results.children[index].getBoundingClientRect();
+    showRemoveMenu(selected.url, box.left + 12, box.bottom);
+    return;
+  }
+  const suggestion = completion(selected, input.value);
   if (
     (event.key === "Tab" || event.key === "ArrowRight") &&
     !event.shiftKey &&
@@ -233,6 +334,10 @@ window.addEventListener("focus", () => {
   input.focus();
   refresh();
 });
+const savedPreferences = await preferences?.get(null).catch(() => ({}));
+for (const key of Object.keys(savedPreferences ?? {})) {
+  if (key.startsWith(hiddenPrefix)) hiddenUrls.add(key.slice(hiddenPrefix.length));
+}
 input.focus();
 await refresh();
 

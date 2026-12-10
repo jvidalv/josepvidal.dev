@@ -298,3 +298,69 @@ html.standalone {
 .option[aria-selected="true"] .hint {
   display: inline;
 }
+
+#remove-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px;
+  max-width: 100vw;
+  color: #eee8ef;
+  background: #28252b;
+  border: 1px solid #554d56;
+  border-radius: 8px;
+  box-shadow: 0 3px 14px #0005;
+}
+#remove-suggestion,
+#undo-removal {
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+#remove-suggestion {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+#remove-suggestion:hover,
+#remove-suggestion:focus-visible {
+  background: #504552;
+}
+#undo-removal {
+  color: #e4d7e3;
+  text-decoration: underline;
+}
+
+#empty-state:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 10px 12px;
+}
+#empty-state h2 {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 560;
+  color: #e8e2eb;
+}
+#empty-state p {
+  margin: 0;
+  font-size: 12px;
+  color: #b0a7b3;
+}
+.empty-art {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #39333c, #29262d);
+  box-shadow: inset 0 0 0 1px #ffffff12;
+  color: #cfdf73;
+}
+.empty-art .lens {
+  display: block;
+  margin: -2px 3px 0 0;
+}
+main:has(#results:empty) footer > span:not(.padel-ball) {
+  display: none;
+}
