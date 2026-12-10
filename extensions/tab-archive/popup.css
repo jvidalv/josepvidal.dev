@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light dark;
+  font:
+    14px/1.45 "Inter",
+    system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  width: 340px;
+  background: light-dark(#faf9f7, #24232a);
+  color: light-dark(#29252e, #f3eff8);
+}
+main {
+  padding: 18px 20px;
+}
+h1 {
+  margin: 0 0 15px;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+h2 {
+  border-top: 1px solid #8885;
+  margin: 18px 0 5px;
+  padding-top: 15px;
+  font-size: 16px;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  font-weight: 550;
+}
+input {
+  accent-color: #835abd;
+  width: 18px;
+  height: 18px;
+}
+select,
+button {
+  font: inherit;
+}
+select {
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+p,
+small {
+  color: light-dark(#60596b, #bfb9c9);
+}
+p {
+  font-size: 12px;
+  margin: 8px 0;
+}
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-height: 290px;
+  overflow-y: auto;
+}
+li + li {
+  border-top: 1px solid #8883;
+}
+button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 4px;
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+}
+button:hover {
+  background: #9876bb21;
+}
+button span,
+small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#error {
+  color: light-dark(#9e261e, #ffaaa1);
+}
+#error:empty {
+  display: none;
+}

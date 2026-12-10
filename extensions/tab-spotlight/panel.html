@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Spotlight</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="search">
+        <span class="lens" aria-hidden="true"></span>
+        <div class="field">
+          <div id="ghost" aria-hidden="true"><span></span><i></i></div>
+          <input
+            id="query"
+            type="text"
+            role="combobox"
+            aria-label="Search tabs or enter a URL"
+            aria-controls="results"
+            aria-expanded="true"
+            aria-autocomplete="both"
+            autocomplete="off"
+            spellcheck="false"
+            autofocus
+            placeholder="Search or Enter URL…"
+          />
+        </div>
+        <button id="dismiss" title="Close (Escape)" aria-label="Close launcher">esc</button>
+      </div>
+      <div id="results" role="listbox" aria-label="Suggestions"></div>
+      <footer>
+        <span class="padel-ball" aria-hidden="true"></span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> Choose</span><span><kbd>Tab</kbd> Complete</span
+        ><span><kbd>↵</kbd> Open</span>
+      </footer>
+      <p id="status" role="status"></p>
+    </main>
+  </body>
+</html>
