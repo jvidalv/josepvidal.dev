@@ -15,3 +15,9 @@ Right-click a result and choose **Remove from suggestions**, or press **Shift+De
 Open the extension popup and enable **Auto-close inactive tabs**. Choose 12 hours, 24 hours, 7 days, or 30 days. The timer starts when enabled. Pin or group a tab to keep it. Selected, split-view, and audible tabs also stay open.
 
 The local archive keeps page titles and URLs for 30 days. Select an entry to reopen its URL. Unsaved form edits and other in-page state can be lost when a tab closes.
+
+## Cookie Accept
+
+Load the `cookie-accept` folder, then open or reload a webpage. Cookie Accept clicks the visible accept-all control on supported OneTrust, Cookiebot, Didomi, Complianz and Osano banners. It also recognizes explicit English, Spanish and Catalan accept-all buttons in cookie banners and dialogs. This includes optional advertising and analytics cookies.
+
+The extension runs locally in HTTP and HTTPS pages and frames. It has no cookie-store, history or network API integration. Use Chrome’s **Extensions → Cookie Accept → Details → Site access** to restrict where it runs.

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Cookie Accept",
+  "description": "Automatically choose Accept all on supported cookie banners.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "121",
+  "incognito": "not_allowed",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["accept.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
