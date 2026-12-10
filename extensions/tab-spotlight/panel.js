@@ -55,7 +55,7 @@ function render() {
   const matches = rank(candidates, text);
   choices = matches.slice(0, text ? 5 : 6);
   if (text) {
-    const action = { url, text, title: text, hint: url ? "Open URL" : "Search the web" };
+    const action = { url, text, title: text, hint: url ? "Open URL" : "Search Google" };
     if (url && !choices.some((result) => result.url === url)) choices.unshift(action);
     else choices.push(action);
   }
@@ -71,7 +71,7 @@ function render() {
     emptyHint.textContent = text
       ? url
         ? "Press Enter to open this address."
-        : "Press Enter to search the web."
+        : "Press Enter to search Google."
       : "Type a search or enter a web address.";
   }
   results.replaceChildren(

@@ -60,7 +60,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     return;
   }
   // Creating/activating a tab dismisses a toolbar popup. Finish the operation
-  // in the worker so the default-engine search can complete after dismissal.
+  // in the worker so navigation can complete after dismissal.
   if (message.type === "open-result") {
     openResult(message).then(
       () => reply(true),
@@ -75,7 +75,7 @@ async function openResult({ tabId, windowId, url, text }) {
     const target = await chrome.tabs.update(tabId, { active: true });
     await chrome.windows.update(target.windowId, { focused: true });
   } else {
-    const tab = await chrome.tabs.create({ windowId, active: true, url: url || "about:blank" });
-    if (!url) await chrome.search.query({ text, tabId: tab.id });
+    const destination = url || "https://www.google.com/search?" + new URLSearchParams({ q: text });
+    await chrome.tabs.create({ windowId, active: true, url: destination });
   }
 }
