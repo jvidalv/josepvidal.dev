@@ -2,10 +2,30 @@
   "manifest_version": 3,
   "name": "Tab Archive",
   "description": "Automatically archive inactive tabs and reopen them from a local archive.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "121",
   "permissions": ["tabs", "alarms", "storage"],
   "incognito": "not_allowed",
-  "background": { "service_worker": "worker.js", "type": "module" },
-  "action": { "default_title": "Tab Archive", "default_popup": "popup.html" }
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Tab Archive",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "24": "icons/24.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "24": "icons/24.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
 }
