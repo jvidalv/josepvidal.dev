@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Imgur Paster</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="result.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/48.png" alt="" width="30" height="30" />
+        <h1>Imgur Paster</h1>
+      </header>
+      <p id="hint">Paste an image here to upload it to Imgur.</p>
+      <ol id="rows" aria-label="Pasted images"></ol>
+      <details id="history" open>
+        <summary>History</summary>
+        <p id="no-history">Previous uploads will appear here.</p>
+        <ol id="previous" aria-label="Upload history"></ol>
+      </details>
+      <template id="row"
+        ><li>
+          <div class="thumb"><img alt="" hidden /></div>
+          <div class="info">
+            <span class="status" role="status">Opening Imgur…</span>
+            <input readonly spellcheck="false" aria-label="Direct image link" hidden />
+          </div>
+          <div class="actions">
+            <button class="copy" hidden>Copy</button
+            ><button class="back primary" hidden>Copy &amp; go back</button>
+            <button class="inspect" hidden>View upload ↗</button
+            ><button class="check" hidden>Check again</button>
+          </div>
+        </li></template
+      >
+    </main>
+    <script src="paste.js"></script>
+    <script type="module" src="result.js"></script>
+  </body>
+</html>

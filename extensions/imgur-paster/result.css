@@ -1,0 +1,150 @@
+:root {
+  color-scheme: dark;
+  font:
+    15px/1.45 "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  color: #f0f3ea;
+  background: #10130f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  width: min(820px, 100%);
+  margin: clamp(24px, 6vh, 60px) auto;
+  padding: 0 18px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+h1 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+#hint {
+  margin: 9px 0 18px;
+  color: #adb7a6;
+  font-size: 14px;
+}
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  background: #1b2019;
+  border-bottom: 1px solid #363d32;
+}
+li:last-child {
+  border-bottom: 0;
+}
+.thumb {
+  height: 50px;
+  border-radius: 6px;
+  background: #10140f;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.thumb img {
+  width: 100%;
+  height: 50px;
+  object-fit: contain;
+}
+.info {
+  min-width: 0;
+}
+.status {
+  display: block;
+  font-size: 13px;
+  color: #bac6b1;
+}
+input {
+  font: inherit;
+  width: 100%;
+  color: #f3f5ef;
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  text-overflow: ellipsis;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+button {
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 11px;
+  border: 1px solid #4f5948;
+  background: #242b21;
+  color: #f0f3ea;
+  border-radius: 7px;
+  cursor: pointer;
+}
+button.primary {
+  background: #c3f485;
+  border-color: #c3f485;
+  color: #17230c;
+}
+button:hover {
+  filter: brightness(1.13);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid #c3f485;
+  outline-offset: 1px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 580px) {
+  li {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 5px 12px;
+  }
+  .thumb {
+    grid-row: span 2;
+  }
+  .actions {
+    grid-column: 2;
+  }
+}
+
+#history {
+  margin-top: 22px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #c8d3c0;
+  padding: 6px 0;
+}
+#previous {
+  margin-top: 6px;
+}
+#no-history {
+  font-size: 13px;
+  color: #aab4a1;
+}
