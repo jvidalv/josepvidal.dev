@@ -2,11 +2,31 @@
   "manifest_version": 3,
   "name": "Tab Spotlight",
   "description": "Open a keyboard-first tab switcher and address bar with New Tab.",
-  "version": "1.0.0",
-  "minimum_chrome_version": "121",
-  "permissions": ["tabs", "search", "bookmarks", "history", "favicon", "storage"],
+  "version": "1.2.0",
+  "minimum_chrome_version": "127",
+  "permissions": ["tabs", "search", "bookmarks", "history", "favicon", "activeTab", "scripting"],
   "incognito": "not_allowed",
-  "chrome_url_overrides": { "newtab": "newtab.html" },
-  "background": { "service_worker": "worker.js", "type": "module" },
-  "action": { "default_title": "Open Tab Spotlight" }
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Tab Spotlight",
+    "default_popup": "panel.html"
+  },
+  "commands": {
+    "open-spotlight": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K",
+        "mac": "Command+Shift+K"
+      },
+      "description": "Open Tab Spotlight"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
 }

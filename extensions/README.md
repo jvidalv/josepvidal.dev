@@ -4,9 +4,9 @@ In Chrome, open `chrome://extensions`, enable **Developer mode**, and use **Load
 
 ## Tab Spotlight
 
-Press **⌘T** on macOS, use Chrome’s New Tab button, or click the extension in the toolbar. A floating launcher opens over the browser. Type to find open tabs, bookmarks, and recently visited pages. Use **↑/↓** to select, **Tab** to accept an inline completion, **Enter** to open, or **Esc** to dismiss. Selecting a web search uses Chrome’s configured search engine.
+In `chrome://extensions/shortcuts`, assign **Open Tab Spotlight** to **⌘T** on macOS. The default shortcut is **⌘⇧K** on Mac or **Ctrl+Shift+K** on other platforms. The shortcut opens a centered search field inside the current webpage. On protected pages such as Chrome settings it opens beside the toolbar. The toolbar button and Chrome’s New Tab button also open that version.
 
-Chrome creates a temporary New Tab before showing the floating window. The launcher removes that temporary tab when the window has another tab. The first tab of an empty window stays available. Matching runs locally, using Chrome’s own favicon cache and the past 90 days of history.
+Type to find open tabs, bookmarks, and recently visited pages. Use **↑/↓** to select, **Tab** to accept an inline completion, **Enter** to open, or **Esc** to dismiss. Matching runs locally, using Chrome’s own favicon cache and the past 90 days of history. Selecting a web search uses Chrome’s configured search engine.
 
 ## Tab Archive
 

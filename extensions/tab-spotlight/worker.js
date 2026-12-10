@@ -1,81 +1,81 @@
-const newTabPage = chrome.runtime.getURL("newtab.html");
+import { showOverlay } from "./overlay.js";
+
 const panelPage = chrome.runtime.getURL("panel.html");
-const session = chrome.storage.session;
+const nativeNewTabs = new Set(["chrome://newtab/", "chrome://new-tab-page/"]);
+const launches = new Map();
+let pending = Promise.resolve();
 
-function isLauncherTab(tab) {
-  return (
-    [newTabPage, "chrome://newtab/", "chrome://new-tab-page/"].includes(tab.url) &&
-    (!tab.pendingUrl || tab.pendingUrl === tab.url || tab.pendingUrl === newTabPage)
-  );
-}
-
-// Only a freshly-created New Tab can be removed. Visiting the override in an
-// existing tab, or restoring an older tab, leaves the original tab intact.
-chrome.tabs.onCreated.addListener((tab) => {
-  if (!tab.incognito) session.set({ ["birth-" + tab.id]: Date.now() });
-});
-chrome.tabs.onRemoved.addListener((id) => session.remove("birth-" + id));
-
-let launching = Promise.resolve();
-async function launch(tab, fromNewTab) {
-  const parent = await chrome.windows.get(tab.windowId);
-  if (parent.type !== "normal" || tab.incognito) return;
-  const live = await chrome.tabs.get(tab.id);
-  if (fromNewTab && (!live.active || !isLauncherTab(live))) return;
-  const siblings = await chrome.tabs.query({ windowId: parent.id });
-  const key = "birth-" + tab.id;
-  const born = (await session.get(key))[key];
-  const temporary = fromNewTab && !live.pinned && Date.now() - born < 15000 && siblings.length > 1;
-  const width = Math.min(780, parent.width || 780);
-  const height = Math.min(420, parent.height || 420);
-  const source = new URLSearchParams({ window: String(parent.id) });
-  if (fromNewTab && !temporary) source.set("blank", String(tab.id));
-
-  const address = panelPage + "?" + source;
-  const popups = await chrome.tabs.query({ windowType: "popup" });
-  const existing = popups.find((t) => t.url === address || t.pendingUrl === address);
-  const panelId =
-    existing?.windowId ??
-    (
-      await chrome.windows.create({
-        type: "popup",
-        focused: true,
-        url: address,
-        width,
-        height,
-        left: Math.round((parent.left || 0) + ((parent.width || width) - width) / 2),
-        top: Math.round((parent.top || 0) + ((parent.height || height) - height) / 3),
-      })
-    ).id;
-  if (temporary) {
-    const current = await chrome.tabs.get(tab.id).catch(() => null);
-    if (
-      current?.active &&
-      !current.pinned &&
-      current.windowId === parent.id &&
-      isLauncherTab(current)
-    ) {
-      // If the original window has become empty in the meantime, keep its last tab.
-      const others = await chrome.tabs.query({ windowId: parent.id });
-      if (others.length > 1) await chrome.tabs.remove(current.id);
+async function launch(tab, temporaryId) {
+  if (!tab || tab.incognito) return;
+  const owner = await chrome.windows.get(tab.windowId);
+  if (owner.type !== "normal") return;
+  if (temporaryId === undefined && /^https?:/.test(tab.url)) {
+    const token = crypto.randomUUID();
+    launches.set(token, tab.id);
+    try {
+      const [injection] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: showOverlay,
+        args: [panelPage + "#" + token],
+      });
+      if (injection?.result) return;
+    } catch {
+      // Chrome-protected pages can use the same search UI in the toolbar.
+    } finally {
+      launches.delete(token);
     }
   }
-  await chrome.windows.update(panelId, { focused: true });
+  if (temporaryId !== undefined) {
+    const siblings = await chrome.tabs.query({ windowId: owner.id });
+    const current = siblings.find((item) => item.id === temporaryId);
+    if (!current?.active || current.pinned || !nativeNewTabs.has(current.pendingUrl || current.url))
+      return;
+    if (siblings.length > 1) await chrome.tabs.remove(temporaryId);
+  }
+  await chrome.action.openPopup({ windowId: owner.id });
 }
 
-function enqueue(tab, fromNewTab) {
-  const task = launching.then(() => launch(tab, fromNewTab));
-  launching = task.catch((error) => console.warn("Tab Spotlight:", error.message));
-  return task;
+function queue(tab, temporaryId) {
+  pending = pending
+    .then(() => launch(tab, temporaryId))
+    .catch((error) => console.warn(error.message));
 }
-
-chrome.action.onClicked.addListener((tab) => enqueue(tab, false));
-chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (message !== "launch" || sender.url !== newTabPage || !sender.tab || sender.frameId !== 0)
-    return;
-  enqueue(sender.tab, true).then(
-    () => reply(true),
-    () => reply(false),
-  );
-  return true;
+chrome.commands.onCommand.addListener((name, tab) => {
+  if (name === "open-spotlight") queue(tab);
 });
+chrome.tabs.onCreated.addListener((tab) => {
+  if (tab.active && !tab.incognito && !tab.pinned && nativeNewTabs.has(tab.pendingUrl || tab.url)) {
+    queue(tab, tab.id);
+  }
+});
+
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  if (sender.url?.split("#")[0] !== panelPage) return;
+  if (message.type === "authorize-frame") {
+    const token = sender.url.split("#")[1];
+    if (sender.frameId > 0 && sender.tab && launches.get(token) === sender.tab.id) {
+      launches.delete(token);
+      reply({ windowId: sender.tab.windowId });
+    } else reply(null);
+    return;
+  }
+  // Creating/activating a tab dismisses a toolbar popup. Finish the operation
+  // in the worker so the default-engine search can complete after dismissal.
+  if (message.type === "open-result") {
+    openResult(message).then(
+      () => reply(true),
+      () => reply(false),
+    );
+    return true;
+  }
+});
+
+async function openResult({ tabId, windowId, url, text }) {
+  if (tabId !== undefined) {
+    const target = await chrome.tabs.update(tabId, { active: true });
+    await chrome.windows.update(target.windowId, { focused: true });
+  } else {
+    const tab = await chrome.tabs.create({ windowId, active: true, url: url || "about:blank" });
+    if (!url) await chrome.search.query({ text, tabId: tab.id });
+  }
+}

@@ -1,11 +1,16 @@
 import { completion, displayAddress, rank } from "./suggestions.js";
-const params = new URLSearchParams(location.search);
-const sourceWindow = Number(params.get("window"));
-const blankId = params.has("blank") ? Number(params.get("blank")) : null;
+const embedded = window !== window.top;
+const owner = embedded
+  ? await chrome.runtime.sendMessage({ type: "authorize-frame" })
+  : location.hash
+    ? null
+    : await chrome.windows.getCurrent().then(({ id }) => ({ windowId: id }));
+if (!owner) throw new Error("Open Spotlight with its Chrome shortcut or toolbar button.");
+const toolbar = !embedded && chrome.extension.getViews({ type: "popup" }).includes(window);
+document.documentElement.classList.add(embedded ? "overlay" : toolbar ? "toolbar" : "standalone");
 const input = document.querySelector("#query");
 const results = document.querySelector("#results");
 const feedback = document.querySelector("#status");
-const launcherPage = chrome.runtime.getURL("newtab.html");
 let library = [];
 let historyMatches = [];
 let historyTimer;
@@ -114,10 +119,7 @@ async function refresh() {
   library = all
     .filter(
       (t) =>
-        t.id !== blankId &&
-        !t.incognito &&
-        t.url &&
-        ![launcherPage, "chrome://newtab/", "chrome://new-tab-page/"].includes(t.url),
+        !t.incognito && t.url && !["chrome://newtab/", "chrome://new-tab-page/"].includes(t.url),
     )
     .map((tab) => ({
       tab,
@@ -173,29 +175,15 @@ async function execute(choice) {
   if (!choice || working) return;
   working = true;
   try {
-    if (choice.tab) {
-      const current = await chrome.tabs.update(choice.tab.id, { active: true });
-      await chrome.windows.update(current.windowId, { focused: true });
-    } else {
-      const reusable = blankId !== null && (await chrome.tabs.get(blankId).catch(() => null));
-      const useBlank =
-        reusable &&
-        !reusable.pinned &&
-        reusable.windowId === sourceWindow &&
-        !reusable.pendingUrl &&
-        [launcherPage, "chrome://newtab/", "chrome://new-tab-page/"].includes(reusable.url);
-      const tab = useBlank
-        ? await chrome.tabs.update(blankId, { active: true })
-        : await chrome.tabs.create({
-            windowId: sourceWindow,
-            active: true,
-            url: choice.url || "about:blank",
-          });
-      if (choice.url && useBlank) await chrome.tabs.update(tab.id, { url: choice.url });
-      if (!choice.url) await chrome.search.query({ text: choice.text, tabId: tab.id });
-      await chrome.windows.update(tab.windowId, { focused: true });
-    }
-    window.close();
+    const opened = await chrome.runtime.sendMessage({
+      type: "open-result",
+      tabId: choice.tab?.id,
+      windowId: owner.windowId,
+      url: choice.url,
+      text: choice.text,
+    });
+    if (!opened) throw new Error("Could not open result");
+    dismiss();
   } catch {
     await refresh();
     feedback.textContent = "Could not open that result. Choose another tab or try again.";
@@ -204,12 +192,9 @@ async function execute(choice) {
   }
 }
 
-async function dismiss() {
-  try {
-    await chrome.windows.update(sourceWindow, { focused: true });
-  } finally {
-    window.close();
-  }
+function dismiss() {
+  if (embedded) window.parent.postMessage("spotlight-dismiss", "*");
+  else window.close();
 }
 
 document.querySelector("#dismiss").addEventListener("click", dismiss);
@@ -250,3 +235,21 @@ window.addEventListener("focus", () => {
 });
 input.focus();
 await refresh();
+
+if (embedded) {
+  window.addEventListener("message", (event) => {
+    if (event.source === window.parent && event.data === "spotlight-focus") input.focus();
+  });
+  const content = document.querySelector("main");
+  const notifySize = () =>
+    window.parent.postMessage(
+      {
+        type: "spotlight-size",
+        height: Math.ceil(content.getBoundingClientRect().height),
+      },
+      "*",
+    );
+  new ResizeObserver(notifySize).observe(content);
+  window.parent.postMessage("spotlight-ready", "*");
+  notifySize();
+}
