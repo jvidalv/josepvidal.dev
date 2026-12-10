@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Instant Imgur Paster",
   "description": "Paste an image on a webpage to upload it through Imgur and copy the direct image link.",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "permissions": ["storage", "scripting"],
   "host_permissions": ["https://imgur.com/*"],
   "background": {

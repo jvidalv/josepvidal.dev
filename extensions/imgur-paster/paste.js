@@ -1,7 +1,8 @@
 // A late bubble listener lets editors and page-level uploaders handle their own paste.
 window.addEventListener("paste", (event) => {
   if (!event.isTrusted || event.defaultPrevented || document.designMode === "on") return;
-  const editable = 'input,textarea,[role="textbox"],[role="searchbox"],canvas';
+  const input = location.protocol === "chrome-extension:" ? "input:not([readonly])" : "input";
+  const editable = input + ',textarea,[role="textbox"],[role="searchbox"],canvas';
   if (
     event
       .composedPath()
@@ -31,9 +32,12 @@ window.addEventListener("paste", (event) => {
   // Clipboard files must be captured synchronously, but a later listener can still cancel the event.
   setTimeout(async () => {
     if (event.defaultPrevented) return;
+    let destination;
     for (const file of images) {
       if (file.size > 20 * 1024 * 1024) {
-        await chrome.runtime.sendMessage({ type: "too-large" });
+        const reply = await chrome.runtime.sendMessage({ type: "too-large", destination });
+        if (reply?.error) break;
+        destination = reply?.value;
         continue;
       }
       const reader = new FileReader();
@@ -42,7 +46,9 @@ window.addEventListener("paste", (event) => {
         reader.onerror = () => reject(reader.error);
         reader.readAsDataURL(file);
       });
-      await chrome.runtime.sendMessage({ type: "paste", data });
+      const reply = await chrome.runtime.sendMessage({ type: "paste", data, destination });
+      if (reply?.error) break;
+      destination = reply?.value;
     }
   }, 0);
 });

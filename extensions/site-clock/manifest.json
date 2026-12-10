@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Daily Site Clock",
+  "description": "A floating clock and local history of time spent on your selected sites.",
+  "version": "1.1.0",
+  "permissions": ["storage", "scripting"],
+  "incognito": "not_allowed",
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.mediavida.com/*",
+        "*://*.reddit.com/*",
+        "*://news.ycombinator.com/*",
+        "*://*.redcafe.net/*",
+        "*://foros.acb.com/*",
+        "*://*.youtube.com/*"
+      ],
+      "js": ["clock.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "*://*.mediavida.com/*",
+    "*://*.reddit.com/*",
+    "*://news.ycombinator.com/*",
+    "*://*.redcafe.net/*",
+    "*://foros.acb.com/*",
+    "*://*.youtube.com/*"
+  ],
+  "action": {
+    "default_title": "Open Daily Site Clock history"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["favicons/*.png"],
+      "matches": [
+        "*://*.mediavida.com/*",
+        "*://*.reddit.com/*",
+        "*://news.ycombinator.com/*",
+        "*://*.redcafe.net/*",
+        "*://foros.acb.com/*",
+        "*://*.youtube.com/*"
+      ]
+    }
+  ]
+}

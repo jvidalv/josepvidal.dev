@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Daily Site Clock · History</title>
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>Daily Site Clock</span>
+        <h1>Time history</h1>
+      </header>
+      <div class="controls">
+        <div><strong id="total">0m</strong><small>time on tracked sites</small></div>
+        <label
+          >Period
+          <select id="range">
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="all" selected>All time</option>
+          </select></label
+        >
+      </div>
+      <section aria-label="Daily time by site">
+        <p id="empty" hidden>Your first tracked visit will appear here.</p>
+        <div id="chart" role="img"></div>
+        <div class="axis"><span id="first"></span><span id="last"></span></div>
+        <div id="legend"></div>
+      </section>
+      <h2>Daily breakdown</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr id="columns"></tr>
+          </thead>
+          <tbody id="days"></tbody>
+        </table>
+      </div>
+    </main>
+    <script type="module" src="history.js"></script>
+  </body>
+</html>

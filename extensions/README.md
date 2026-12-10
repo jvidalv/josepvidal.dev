@@ -27,3 +27,9 @@ The extension runs locally in HTTP and HTTPS pages and frames. It has no cookie-
 Load the `imgur-paster` folder, then open or reload a webpage. Paste a copied image on the page background. The extension forwards it to the real Imgur upload form in a background tab and opens a local preview with a **Copy link** button. It uses your current Imgur session and requires no API key. Anyone with the resulting link can view the image.
 
 Editors, text fields, image file pickers, and pages that consume the paste keep their normal behavior. For Chrome’s address bar, internal pages, or embedded frames, click the extension toolbar button and paste on its page. Only images from an actual paste are handled. If Imgur needs attention, the result page lets you inspect the upload and check again without resubmitting.
+
+Paste more images anywhere on the result page to append compact rows in the same tab. **Copy** copies one image URL. **Copy & go back** also returns to the tab that opened this result page. **History** shows previous successful uploads newest first across browser sessions, with links, timestamps and small previews stored in this Chrome profile. Incognito uploads stay out of persistent history. Refresh an older result tab to import its completed link.
+
+## Daily Site Clock
+
+Load `site-clock`, then open or reload Mediavida, Reddit, Hacker News, RedCafe, Foro ACB, or YouTube. A small clock at the bottom right shows the combined time spent today on these sites. Hover the clock or focus it with the keyboard for a per-site breakdown with favicons and **View history**. The toolbar button also opens the local dashboard with a daily stacked chart and a day-by-site table for the last 7 days, 30 days, or all time. Its animated gradient progresses from green through amber to red and pink over four hours. It counts focused, visible page time, rolls over at local midnight, and stores daily totals in this Chrome profile.

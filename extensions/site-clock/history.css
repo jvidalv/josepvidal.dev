@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  font:
+    15px/1.5 "Geist",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background: #111510;
+  color: #eef3e9;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 980px;
+  margin: 6vh auto;
+  padding: 0 24px;
+}
+header span,
+small,
+label,
+.axis {
+  color: #b4c0ac;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+  margin: 6px 0 25px;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.controls strong {
+  display: block;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+small {
+  font-size: 13px;
+}
+select {
+  font: inherit;
+  background: #232b20;
+  color: inherit;
+  border: 1px solid #46513e;
+  padding: 5px;
+  border-radius: 7px;
+}
+section {
+  padding: 18px;
+  border: 1px solid #394333;
+  border-radius: 13px;
+  background: #1a2017;
+}
+#chart {
+  height: 160px;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0px, 0.35vw, 5px);
+  border-bottom: 1px solid #66715e;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    #343b30 25%
+  );
+}
+.bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.axis,
+#legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  margin: 6px 0;
+}
+#legend {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 14px 0 0;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+h2 {
+  font-size: 18px;
+  margin: 25px 0 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+td,
+th {
+  text-align: right;
+  border-bottom: 1px solid #343b30;
+  padding: 8px 6px;
+  font-size: 13px;
+}
+th {
+  color: #bdc9b4;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+.scroll {
+  overflow: auto;
+}
