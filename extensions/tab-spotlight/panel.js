@@ -51,8 +51,7 @@ function render() {
   const text = input.value.trim();
   const previous = manuallySelected ? choices[index] : null;
   const url = typedAddress(text);
-  const candidates = [...library, ...historyMatches].filter((item) => !hiddenUrls.has(item.url));
-  const matches = rank(candidates, text);
+  const matches = rank([...library, ...historyMatches], text, hiddenUrls);
   choices = matches.slice(0, text ? 5 : 6);
   if (text) {
     const action = { url, text, title: text, hint: url ? "Open URL" : "Search Google" };
@@ -99,7 +98,7 @@ function render() {
       title.append(label);
       if (!choice.text) {
         const domain = document.createElement("small");
-        domain.textContent = displayAddress(choice.url);
+        domain.textContent = choice.hint === "Open site" ? "Homepage" : displayAddress(choice.url);
         title.append(domain);
       }
       const hint = document.createElement("span");
@@ -247,6 +246,8 @@ function queryChanged() {
         title: item.title || displayAddress(item.url),
         hint: "History",
         time: item.lastVisitTime || 0,
+        visits: item.visitCount || 0,
+        typed: item.typedCount || 0,
       }));
     render();
   }, 100);

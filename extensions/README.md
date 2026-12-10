@@ -6,7 +6,7 @@ In Chrome, open `chrome://extensions`, enable **Developer mode**, and use **Load
 
 In `chrome://extensions/shortcuts`, assign **Open Tab Spotlight** to **⌘T** on macOS. The default shortcut is **⌘⇧K** on Mac or **Ctrl+Shift+K** on other platforms. The shortcut opens a centered search field inside the current webpage. On protected pages such as Chrome settings it opens beside the toolbar. The toolbar button and Chrome’s New Tab button also open that version.
 
-Type to find open tabs, bookmarks, and recently visited pages. Use **↑/↓** to select, **Tab** to accept an inline completion, **Enter** to open, or **Esc** to dismiss. Matching runs locally, using Chrome’s own favicon cache and the past 90 days of history. With no matching suggestions, **Enter** searches Google for your text or opens a typed web address directly.
+Type to find open tabs, bookmarks, and recently visited pages. Use **↑/↓** to select, **Tab** to accept an inline completion, **Enter** to open, or **Esc** to dismiss. Type a site prefix such as `redca` to complete `redcafe.net`. Spotlight suggests homepages from open tabs, bookmarks, matching history, and six familiar starter sites. A matching open homepage switches to its tab. Matching runs locally, using Chrome’s own favicon cache and the past 90 days of history. With no matching suggestions, **Enter** searches Google for your text or opens a typed web address directly.
 
 Right-click a result and choose **Remove from suggestions**, or press **Shift+Delete** (also **Shift+Backspace**). Spotlight remembers the exact URL locally across tabs, bookmarks, and history. **Undo removal** restores the last result while the panel is open.
 
