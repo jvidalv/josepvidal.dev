@@ -91,11 +91,19 @@ section {
   gap: 14px;
   margin: 14px 0 0;
 }
+.site-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.site-label img {
+  object-fit: contain;
+}
 .dot {
-  display: inline-block;
   width: 9px;
   height: 9px;
-  margin-right: 5px;
   border-radius: 50%;
 }
 h2 {
