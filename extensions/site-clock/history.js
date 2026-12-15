@@ -24,14 +24,27 @@ function cell(parent, type, text) {
   parent.append(node);
   return node;
 }
-for (const label of ["Date", ...sites, "Total"]) cell(el("columns"), "th", label);
+const columns = el("columns");
+cell(columns, "th", "Date");
 for (const site of sites) {
+  const icon = document.createElement("img");
+  icon.src = "favicons/" + site.toLowerCase().replaceAll(" ", "") + ".png";
+  icon.alt = "";
+  icon.width = 16;
+  icon.height = 16;
+  const header = cell(columns, "th", "");
+  const label = cell(header, "span", site);
+  label.className = "site-label";
+  label.prepend(icon);
+
   const item = cell(el("legend"), "span", site);
+  item.className = "site-label";
   const dot = document.createElement("i");
   dot.className = "dot";
   dot.style.background = palette[site];
-  item.prepend(dot);
+  item.prepend(dot, icon.cloneNode());
 }
+cell(columns, "th", "Total");
 let records = {};
 function render() {
   const today = new Date(),
