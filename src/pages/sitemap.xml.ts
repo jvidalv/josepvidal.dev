@@ -15,8 +15,6 @@ const STATIC_URLS: UrlEntry[] = [
   { loc: "/", priority: 1.0, changefreq: "monthly" },
   { loc: "/services", priority: 0.9, changefreq: "monthly" },
   { loc: "/blog", priority: 0.8, changefreq: "weekly" },
-  { loc: "/lo-claude", priority: 0.5, changefreq: "monthly" },
-  { loc: "/lo-claude/sounds", priority: 0.5, changefreq: "monthly" },
   { loc: "/memento-mori", priority: 0.5, changefreq: "yearly" },
 ];
 

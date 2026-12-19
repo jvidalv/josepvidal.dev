@@ -254,17 +254,11 @@ bun run dev
    bun run dev
    ```
 
-3. **Check Node.js version**
+3. **Check the runtime version**
 
-   ```bash
-   node --version
-   # Should be 24.x (matches the Docker runtime)
-   ```
-
-4. **Verify bun version**
    ```bash
    bun --version
-   # Should be 1.4 or newer
+   # Should be 1.5.0 or newer (Docker pins 1.5.0)
    ```
 
 ---
@@ -394,8 +388,7 @@ bun run dev
 
 ### Required Software
 
-- **Node.js**: 24 LTS (matches the Docker runtime)
-- **bun**: 1.4+ (package manager and script runner)
+- **Bun**: 1.5.0+ (package manager, script runner, and production runtime)
 - **Git**: For version control
 
 ### Installation

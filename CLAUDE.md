@@ -171,7 +171,7 @@ Post content here...
 ### Deployment
 
 - **Hosting**: Railway (config-as-code via `railway.toml`)
-- **Build**: Dockerfile with multi-stage build, Next.js standalone output. Bun installs and builds; Node 24 runs `server.js`
+- **Build**: Dockerfile with multi-stage build, Next.js standalone output. Bun 1.5.0 installs, builds, and runs `server.js`
 - **No Vercel dependencies** — fully portable
 
 ## Important Notes
@@ -212,7 +212,6 @@ bun outdated
 bun update --interactive
 
 # Update everything to latest (rewrites package.json ranges)
-# then re-pin @types/node to the Dockerfile's Node major: bun add -d @types/node@^24
 bun update --latest
 
 # Update specific package

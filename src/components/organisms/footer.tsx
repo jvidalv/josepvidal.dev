@@ -3,6 +3,8 @@ import Link from "next/link";
 import { liveProjects, type LiveProject } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
+const currentYear = new Date().getFullYear();
+
 const LiveProjectRow = ({ name, href, description, icon }: LiveProject) => {
   const iconImage = (src: string, className?: string) => (
     <Image src={src} alt={name} fill sizes="40px" className={cn("object-contain", className)} />
@@ -44,10 +46,6 @@ export const Footer = () => {
       href: "/memento-mori",
       name: "Memento mori",
     },
-    {
-      href: "/lo-claude",
-      name: "lo-claude",
-    },
   ];
 
   return (
@@ -63,7 +61,7 @@ export const Footer = () => {
         </div>
       </div>
       <footer className="flex flex-col gap-4 sm:flex-row justify-between border-dashed font-mono">
-        <Link href="/">jvidal.dev ✨ {new Date().getFullYear()}</Link>
+        <Link href="/">jvidal.dev ✨ {currentYear}</Link>
         <div className="flex gap-6">
           {links.map(({ href, name }) => (
             <Link

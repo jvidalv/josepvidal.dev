@@ -6,7 +6,9 @@ Live on https://josepvidal.dev ⚡️.
 
 ## Run
 
-To run it locally `bun install && bun run dev`, have fun!
+Use Bun (the version is pinned in `package.json`). To run it locally: `bun install && bun run dev`.
+
+`bun run build` runs lint, format check, and the production build.
 
 ## Stack
 
