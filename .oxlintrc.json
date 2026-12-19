@@ -1,5 +1,4 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
   // eslint-config-next 16, ported with @oxlint/migrate: the plugins' correctness rules are
   // errors, and `rules` only adds what it enabled outside that category. Paths come from .gitignore.
   "plugins": ["typescript", "unicorn", "oxc", "react", "nextjs", "import", "jsx-a11y"],
